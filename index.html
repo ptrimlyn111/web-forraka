@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<title>Untuk Kamu ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    text-align: center;
+    overflow: hidden;
+    color: white;
+}
+
+.container {
+    margin-top: 100px;
+}
+
+h1 {
+    font-size: 45px;
+}
+
+p {
+    font-size: 20px;
+}
+
+button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 20px;
+    background: #ff4d6d;
+    color: white;
+    cursor: pointer;
+    margin: 10px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ff1e4d;
+}
+
+/* CARD (kotak aesthetic) */
+.card {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(10px);
+    padding: 20px;
+    border-radius: 20px;
+    width: 300px;
+    max-width: 90%;
+    margin: 20px auto;
+    box-shadow: 0 0 20px rgba(0,0,0,0.2);
+    animation: fadeIn 1s ease;
+}
+
+.card p {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 15px;
+}
+
+/* animasi muncul */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Hati jatuh */
+.heart {
+    position: fixed;
+    top: -10px;
+    color: red;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+    }
+}
+
+.hidden {
+    display: none;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>alooo sayangg 💕</h1>
+    <p>aku mo nanya sesuatu nihh...</p>
+
+    <button onclick="mulai()">Klik di sini 😚</button>
+
+    <div id="isi" class="hidden">
+        <p>ayang kangen ga sama akuuu 🥺</p>
+
+        <button onclick="jawab()">Iya dong ❤️</button>
+        <button onclick="kabur(this)">Enggak 😝</button>
+
+        <div id="hasil"></div>
+    </div>
+</div>
+
+<!-- Musik -->
+<audio id="musik" loop>
+    <source src="Moonlight.mp3" type="audio/mpeg">
+</audio>
+<script>
+    
+function mulai() {
+    const musik = document.getElementById("musik");
+    musik.volume = 0.5;
+
+    musik.play().catch(() => {
+        alert("Klik lagi ya biar musik nyala 🎵");
+    });
+
+    document.getElementById("isi").classList.remove("hidden");
+    hujanHati();
+}
+
+function jawab() {
+    document.getElementById("hasil").innerHTML = `
+        <div class="card">
+            <p>akuu jugaaa kangenn bgt bgt sama ayangg 💖🥺!!!</p>
+            <img src="IMG_7813.jpg">
+        </div>
+    `;
+}
+
+function kabur(btn) {
+    let x = Math.random() * window.innerWidth - 100;
+    let y = Math.random() * window.innerHeight - 50;
+    btn.style.position = "absolute";
+    btn.style.left = x + "px";
+    btn.style.top = y + "px";
+}
+
+/* Hujan hati */
+function hujanHati() {
+    setInterval(() => {
+        let heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.animationDuration = (Math.random() * 3 + 2) + "s";
+        document.body.appendChild(heart);
+
+        setTimeout(() => {
+            heart.remove();
+        }, 5000);
+    }, 300);
+}
+</script>
+
+</body>
+</html>
